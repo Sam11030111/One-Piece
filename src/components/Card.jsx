@@ -1,11 +1,13 @@
+import PropTypes from "prop-types";
+
 const Card = ({ anime }) => {
   return (
     <div className="max-w-sm rounded relative w-full">
       <div className="relative w-full">
         <img
-          src={`https://shikimori.one${anime.image.original}`}
+          src={anime.image.original}
           alt={anime.name}
-          className="rounded-xl h-[350px]"
+          className="rounded-xl h-[350px] w-full object-cover"
         />
       </div>
       <div className="py-4 flex flex-col gap-3">
@@ -27,7 +29,7 @@ const Card = ({ anime }) => {
               className="object-contain"
             />
             <p className="text-base text-white font-bold">
-              {anime.episodes || anime.episodes_aired}
+              {anime.episodes ?? anime.episodes_aired ?? "N/A"}
             </p>
           </div>
           <div className="flex flex-row gap-2 items-center">
@@ -38,6 +40,20 @@ const Card = ({ anime }) => {
       </div>
     </div>
   );
+};
+
+Card.propTypes = {
+  anime: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    image: PropTypes.shape({
+      original: PropTypes.string.isRequired,
+    }).isRequired,
+    kind: PropTypes.string,
+    episodes: PropTypes.number,
+    episodes_aired: PropTypes.number,
+    score: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  }).isRequired,
 };
 
 export default Card;
